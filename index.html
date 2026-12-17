@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,18 +12,19 @@
 
     <!-- FONTS -->
     <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
-<!-- LINK PREVIEW -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Sapphire Constraint">
-<meta property="og:description" content="A Blue Lock-inspired Roblox football game focused on fun, unique abilities and chaotic moments.">
-<meta property="og:image" content="https://thelimewool.github.io/sapphire-constraint/preview.png">
-<meta property="og:url" content="https://thelimewool.github.io/sapphire-constraint/">
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sapphire Constraint">
-<meta name="twitter:description" content="A Blue Lock-inspired Roblox football game.">
-<meta name="twitter:image" content="https://thelimewool.github.io/sapphire-constraint/preview.png">
-    
+    <!-- LINK PREVIEW -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sapphire Constraint">
+    <meta property="og:description" content="A Blue Lock-inspired Roblox football game focused on fun, unique abilities and chaotic moments.">
+    <meta property="og:image" content="https://thelimewool.github.io/sapphire-constraint/preview.png">
+    <meta property="og:url" content="https://thelimewool.github.io/sapphire-constraint/">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sapphire Constraint">
+    <meta name="twitter:description" content="A Blue Lock-inspired Roblox football game.">
+    <meta name="twitter:image" content="https://thelimewool.github.io/sapphire-constraint/preview.png">
+
     <!-- WEBSITE ICON -->
     <link rel="icon" type="image/png" href="favicon.png">
 
@@ -39,49 +39,58 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 90px;
+            scroll-padding-top: 20px;
         }
 
-     body {
-    background-color: #080e19;
-    background-image:
-        radial-gradient(circle, rgba(101, 170, 255, 0.16) 1px, transparent 1.5px);
-    background-size: 18px 18px;
-    color: #ffffff;
-    font-size: 19px;
-    position: relative;
-}
+        body {
+            background-color: #080e19;
+            background-image:
+                radial-gradient(circle, rgba(101, 170, 255, 0.16) 1px, transparent 1.5px);
+            background-size: 18px 18px;
+            color: #ffffff;
+            font-size: 19px;
+            position: relative;
+        }
+
         a {
             color: inherit;
         }
-body::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0.25;
 
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='170' viewBox='0 0 150 170'%3E%3Cpath d='M75 5 L140 42 L140 118 L75 155 L10 118 L10 42 Z' fill='none' stroke='%2365aaff' stroke-opacity='.5' stroke-width='1.5'/%3E%3C/svg%3E");
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.25;
 
-    background-size: 150px 170px;
-}
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='170' viewBox='0 0 150 170'%3E%3Cpath d='M75 5 L140 42 L140 118 L75 155 L10 118 L10 42 Z' fill='none' stroke='%2365aaff' stroke-opacity='.5' stroke-width='1.5'/%3E%3C/svg%3E");
+
+            background-size: 150px 170px;
+        }
+
         /* NAVIGATION */
 
         nav {
             min-height: 80px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding: 10px 8%;
+            gap: 40px;
+            padding: 10px 5%;
             background: #0c1422;
             border-bottom: 1px solid #20334e;
             position: sticky;
             top: 0;
             z-index: 10;
+            transition: transform 0.35s ease;
+        }
+
+        /* Added by JS once you scroll down far enough */
+        nav.nav-hidden {
+            transform: translateY(-110%);
         }
 
         .logo {
@@ -89,35 +98,63 @@ body::before {
             align-items: center;
             color: #80baff;
             font-size: 25px;
+            flex-shrink: 0;
         }
-.logo img {
-    height: 85px;
-    width: auto;
-    object-fit: contain;
-    display: block;
-}
+
+        .logo img {
+            height: 85px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 25px;
+            gap: 30px;
         }
 
         .nav-links a {
+            position: relative;
             color: #d0dbea;
             text-decoration: none;
-            font-size: 19px;
-            transition: 0.2s;
+            font-size: 21px;
+            padding: 8px 2px;
+            transition: color 0.2s;
         }
 
-        .nav-links a:hover {
+        /* Underline that slides in on hover / active */
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 3px;
+            background: #65aaff;
+            box-shadow: 0 0 10px rgba(101, 170, 255, 0.7);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
             color: #65aaff;
         }
 
-        .nav-links a.active {
-    color: #65aaff;
-    border-bottom: 2px solid #65aaff;
-    padding-bottom: 5px;
-}
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            transform: scaleX(1);
+        }
+
+        .nav-discord {
+            margin-left: auto;
+            padding: 10px 24px;
+            font-size: 19px;
+            white-space: nowrap;
+        }
+
         /* HERO */
 
         .hero {
@@ -131,23 +168,7 @@ body::before {
             background:
                 radial-gradient(ellipse at center, #17365e 0%, #0c192c 45%, #080e19 80%);
         }
-/* GAME THUMBNAIL */
 
-.thumbnail-section {
-    padding: 35px 10%;
-    background: #080e19;
-    display: flex;
-    justify-content: center;
-}
-
-.thumbnail-section img {
-    width: 100%;
-    max-width: 1100px;
-    height: auto;
-    display: block;
-    border: 1px solid #315d91;
-    box-shadow: 0 0 25px rgba(57, 139, 234, 0.15);
-}
         .tag {
             color: #80baff;
             border: 1px solid #315d91;
@@ -161,12 +182,13 @@ body::before {
             line-height: 1.15;
             color: #ffffff;
         }
-.hero-logo {
-    width: min(600px, 85%);
-    height: auto;
-    object-fit: contain;
-}
-        
+
+        .hero-logo {
+            width: min(600px, 85%);
+            height: auto;
+            object-fit: contain;
+        }
+
         .hero h1 span {
             color: #65aaff;
         }
@@ -176,7 +198,7 @@ body::before {
             line-height: 1.8;
             color: #d0dbea;
             margin-top: 20px;
-            font-size: 23px;
+            font-size: 27px;
         }
 
         .buttons {
@@ -279,10 +301,67 @@ body::before {
             line-height: 1.7;
         }
 
+        /* CREATOR PANEL */
+
+        .creator-panel {
+            background: #111e30;
+            border: 1px solid #263e5e;
+            border-left: 4px solid #65aaff;
+            padding: 28px;
+            margin-top: 25px;
+            transition: 0.2s;
+        }
+
+        .creator-panel:hover {
+            border-color: #65aaff;
+        }
+
+        .creator-panel .creator-label {
+            color: #80baff;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .creator-panel h3 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .creator-panel h3 span {
+            color: #65aaff;
+        }
+
+        .creator-panel p {
+            color: #d0dbea;
+            font-size: 19px;
+            line-height: 1.8;
+            max-width: 850px;
+        }
+
+        /* GAME THUMBNAIL */
+
+        .thumbnail-section {
+            padding: 55px 10%;
+            background: #080e19;
+            display: flex;
+            justify-content: center;
+        }
+
+        .thumbnail-section img {
+            width: 100%;
+            max-width: 1100px;
+            height: auto;
+            display: block;
+            border: 1px solid #315d91;
+            box-shadow: 0 0 25px rgba(57, 139, 234, 0.15);
+        }
+
         /* STYLES */
 
         .styles {
-            background: #080e19;
+            background: #0c1422;
+            border-top: 1px solid #20334e;
+            border-bottom: 1px solid #20334e;
         }
 
         .style-grid {
@@ -325,9 +404,29 @@ body::before {
         /* UPDATES */
 
         .updates {
-            background: #0c1422;
-            border-top: 1px solid #20334e;
+            background: #080e19;
             border-bottom: 1px solid #20334e;
+        }
+
+        .updates-layout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .updates-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .updates-icon {
+            flex-shrink: 0;
+            width: 320px;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 30px rgba(101, 170, 255, 0.35));
         }
 
         .update-card {
@@ -354,11 +453,16 @@ body::before {
             line-height: 1.8;
         }
 
+        .update-card .buttons {
+            justify-content: flex-start;
+        }
+
         /* COMMUNITY */
 
         .community {
             text-align: center;
-            background: #080e19;
+            background: #0c1422;
+            border-top: 1px solid #20334e;
         }
 
         .community .section-description {
@@ -378,7 +482,7 @@ body::before {
         footer {
             padding: 35px 10%;
             text-align: center;
-            background: #0c1422;
+            background: #080e19;
             border-top: 1px solid #20334e;
             color: #d0dbea;
             font-size: 18px;
@@ -390,20 +494,24 @@ body::before {
             font-size: 23px;
         }
 
+        main, footer {
+            position: relative;
+            z-index: 1;
+        }
 
-        nav, main, footer {
-    position: relative;
-    z-index: 1;
-}
-        nav {
-    z-index: 10;
-}
-
-main, footer {
-    position: relative;
-    z-index: 1;
-}
         /* MOBILE */
+
+        @media (max-width: 900px) {
+            .updates-layout {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .updates-icon {
+                width: 220px;
+                align-self: center;
+            }
+        }
 
         @media (max-width: 750px) {
             nav {
@@ -419,7 +527,11 @@ main, footer {
             }
 
             .nav-links a {
-                font-size: 17px;
+                font-size: 18px;
+            }
+
+            .nav-discord {
+                margin-left: 0;
             }
 
             .logo {
@@ -435,12 +547,16 @@ main, footer {
                 padding: 65px 7%;
             }
 
+            .thumbnail-section {
+                padding: 40px 7%;
+            }
+
             .hero {
                 min-height: 500px;
             }
 
             .hero p {
-                font-size: 20px;
+                font-size: 22px;
             }
 
             .section-title {
@@ -450,41 +566,14 @@ main, footer {
     </style>
 </head>
 
-<script>
-    const sections = document.querySelectorAll('main > div[id], main > section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-
-    function updateActiveTab() {
-        let current = 'home';
-
-        sections.forEach(section => {
-            const top = section.getBoundingClientRect().top;
-
-            if (top <= 120) {
-                current = section.id;
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.toggle(
-                'active',
-                link.getAttribute('href') === '#' + current
-            );
-        });
-    }
-
-    window.addEventListener('scroll', updateActiveTab);
-    window.addEventListener('load', updateActiveTab);
-</script>
-    
 <body>
 
     <!-- NAVIGATION -->
 
-    <nav>
-       <div class="logo">
-    <img src="logo.png" alt="Sapphire Constraint">
-</div>
+    <nav id="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="Sapphire Constraint">
+        </div>
 
         <div class="nav-links">
             <a href="#home">Home</a>
@@ -493,6 +582,13 @@ main, footer {
             <a href="#updates">Updates</a>
             <a href="#community">Community</a>
         </div>
+
+        <a class="btn primary nav-discord"
+           href="https://discord.gg/ntMmsYFquW"
+           target="_blank"
+           rel="noopener noreferrer">
+            JOIN THE DISCORD
+        </a>
     </nav>
 
     <main>
@@ -502,12 +598,10 @@ main, footer {
         <div class="hero" id="home">
             <div class="tag">ROBLOX FOOTBALL GAME</div>
 
-           <img class="hero-logo" src="logo.png" alt="Sapphire Constraint">
+            <img class="hero-logo" src="logo.png" alt="Sapphire Constraint">
 
             <p>
-                A Blue Lock-inspired Roblox football game
-                focused on fun, unique abilities and chaotic
-                moments with friends and other players.
+                Blue Lock game, made with chaos and fun.
             </p>
 
             <div class="buttons">
@@ -570,6 +664,26 @@ main, footer {
                 </div>
 
             </div>
+
+            <!-- ABOUT THE CREATOR -->
+
+            <div class="creator-panel">
+                <div class="creator-label">THE CREATOR</div>
+                <h3>MADE BY <span>LIMEWOOL</span></h3>
+                <p>
+                    Sapphire Constraint is a Blue Lock-inspired game
+                    made on Roblox by LimeWool, the owner and main
+                    scripter of the game. Everything you see in-game
+                    is built with a lot of passion for football,
+                    anime and chaotic fun.
+                </p>
+            </div>
+        </section>
+
+        <!-- GAME THUMBNAIL -->
+
+        <section class="thumbnail-section">
+            <img src="preview.png" alt="Sapphire Constraint game thumbnail">
         </section>
 
         <!-- STYLES -->
@@ -633,38 +747,40 @@ main, footer {
         <!-- UPDATES -->
 
         <section class="updates" id="updates">
-            <div class="section-label">NEWS</div>
-            <div class="section-title">GAME UPDATES</div>
+            <div class="updates-layout">
 
-            <p class="section-description">
-                Keep up with new characters, abilities,
-                changes and improvements to the game.
-            </p>
+                <div class="updates-text">
+                    <div class="section-label">NEWS</div>
+                    <div class="section-title">GAME UPDATES</div>
 
-            <div class="update-card">
-                <div class="date">UPDATE INFORMATION</div>
-                <h3>Find the latest updates on Discord</h3>
-                <p>
-                    Join our Discord server to see the latest
-                    announcements, update logs and changes
-                    coming to Sapphire Constraint.
-                </p>
+                    <p class="section-description">
+                        Keep up with new characters, abilities,
+                        changes and improvements to the game.
+                    </p>
 
-                <div class="buttons">
-                    <a class="btn primary"
-                       href="https://discord.gg/ntMmsYFquW"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        VIEW ANNOUNCEMENTS
-                    </a>
+                    <div class="update-card">
+                        <div class="date">UPDATE INFORMATION</div>
+                        <h3>Find the latest updates on Discord</h3>
+                        <p>
+                            Join our Discord server to see the latest
+                            announcements, update logs and changes
+                            coming to Sapphire Constraint.
+                        </p>
+
+                        <div class="buttons">
+                            <a class="btn primary"
+                               href="https://discord.gg/ntMmsYFquW"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                VIEW ANNOUNCEMENTS
+                            </a>
+                        </div>
+                    </div>
                 </div>
+
+                <img class="updates-icon" src="favicon.png" alt="Sapphire Constraint icon">
+
             </div>
-               </section>
-
-        <!-- GAME THUMBNAIL -->
-
-        <section class="thumbnail-section">
-            <img src="preview.png" alt="Sapphire Constraint game thumbnail">
         </section>
 
         <!-- COMMUNITY -->
@@ -714,6 +830,46 @@ main, footer {
         <p>Inspired by the Blue Lock anime.</p>
         <p>Developed by Sapphire Dudes.</p>
     </footer>
+
+    <script>
+        const sections = document.querySelectorAll('main > div[id], main > section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const navbar = document.getElementById('navbar');
+
+        // How many pixels you scroll before the menu slides away
+        const HIDE_AFTER = 250;
+
+        function updateActiveTab() {
+            let current = 'home';
+
+            sections.forEach(section => {
+                const top = section.getBoundingClientRect().top;
+
+                if (top <= 150) {
+                    current = section.id;
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.toggle(
+                    'active',
+                    link.getAttribute('href') === '#' + current
+                );
+            });
+        }
+
+        function updateNavVisibility() {
+            navbar.classList.toggle('nav-hidden', window.scrollY > HIDE_AFTER);
+        }
+
+        function onScroll() {
+            updateActiveTab();
+            updateNavVisibility();
+        }
+
+        window.addEventListener('scroll', onScroll);
+        window.addEventListener('load', onScroll);
+    </script>
 
 </body>
 </html>
