@@ -59,13 +59,12 @@ body::before {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 0;
+    z-index: 2;
+    opacity: 0.25;
 
-    background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='260' viewBox='0 0 300 260'%3E%3Cpath d='M150 12 L285 110 L233 250 L67 250 L15 110 Z' fill='none' stroke='%2365aaff' stroke-opacity='.10' stroke-width='2'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='170' viewBox='0 0 150 170'%3E%3Cpath d='M75 5 L140 42 L140 118 L75 155 L10 118 L10 42 Z' fill='none' stroke='%2365aaff' stroke-opacity='.5' stroke-width='1.5'/%3E%3C/svg%3E");
 
-    background-size: 300px 260px;
-    opacity: 0.7;
+    background-size: 150px 170px;
 }
         /* NAVIGATION */
 
@@ -374,6 +373,14 @@ body::before {
 
 
         nav, main, footer {
+    position: relative;
+    z-index: 1;
+}
+        nav {
+    z-index: 10;
+}
+
+main, footer {
     position: relative;
     z-index: 1;
 }
