@@ -96,6 +96,11 @@
             color: #65aaff;
         }
 
+        .nav-links a.active {
+    color: #65aaff;
+    border-bottom: 2px solid #65aaff;
+    padding-bottom: 5px;
+}
         /* HERO */
 
         .hero {
@@ -399,6 +404,33 @@
     </style>
 </head>
 
+<script>
+    const sections = document.querySelectorAll('main > div[id], main > section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    function updateActiveTab() {
+        let current = 'home';
+
+        sections.forEach(section => {
+            const top = section.getBoundingClientRect().top;
+
+            if (top <= 120) {
+                current = section.id;
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.toggle(
+                'active',
+                link.getAttribute('href') === '#' + current
+            );
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveTab);
+    window.addEventListener('load', updateActiveTab);
+</script>
+    
 <body>
 
     <!-- NAVIGATION -->
