@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sapphire Constraint</title>
+    <meta name="description" content="The official website for Sapphire Constraint, a Blue Lock-inspired Roblox football game.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080b13;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        nav {
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 9%;
+            background: #0c111d;
+            border-bottom: 1px solid #1b2c48;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #65aaff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #aab5c8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #65aaff;
+        }
+
+        .hero {
+            min-height: 590px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            background:
+                radial-gradient(ellipse at center, #16345b 0%, #0b1527 40%, #080b13 75%);
+        }
+
+        .tag {
+            color: #65aaff;
+            border: 1px solid #315d91;
+            padding: 8px 16px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 9vw, 90px);
+            font-weight: 900;
+            letter-spacing: -4px;
+            text-shadow: 0 0 35px #287bd566;
+        }
+
+        .hero h1 span {
+            color: #65aaff;
+        }
+
+        .hero p {
+            max-width: 550px;
+            line-height: 1.8;
+            color: #aab5c8;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 14px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: #398bea;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #65aaff;
+            transform: translateY(-3px);
+        }
+
+        .secondary {
+            border: 1px solid #315d91;
+            color: white;
+        }
+
+        .secondary:hover {
+            background: #142944;
+        }
+
+        section {
+            padding: 85px 10%;
+        }
+
+        .section-label {
+            color: #65aaff;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 35px;
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+
+        .section-description {
+            color: #8996ab;
+            line-height: 1.8;
+            max-width: 600px;
+            font-size: 14px;
+        }
+
+        .about {
+            background: #0c111d;
+            border-top: 1px solid #17253a;
+            border-bottom: 1px solid #17253a;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 35px;
+        }
+
+        .feature {
+            background: #101a2a;
+            border: 1px solid #1c304b;
+            padding: 25px;
+            transition: 0.2s;
+        }
+
+        .feature:hover {
+            border-color: #398bea;
+            transform: translateY(-4px);
+        }
+
+        .feature h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+            color: #80baff;
+        }
+
+        .feature p {
+            color: #8996ab;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .updates {
+            background: #080b13;
+        }
+
+        .update-card {
+            background: #101a2a;
+            border: 1px solid #1c304b;
+            padding: 25px;
+            margin-top: 25px;
+            max-width: 750px;
+        }
+
+        .update-card .date {
+            color: #65aaff;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .update-card h3 {
+            margin: 13px 0;
+            font-size: 21px;
+        }
+
+        .update-card p {
+            color: #8996ab;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .codes {
+            background: #0c111d;
+            text-align: center;
+            border-top: 1px solid #17253a;
+        }
+
+        .code-list {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .code {
+            background: #101a2a;
+            border: 1px solid #315d91;
+            padding: 17px 25px;
+            color: #80baff;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            padding: 35px 10%;
+            text-align: center;
+            background: #080b13;
+            border-top: 1px solid #1b2c48;
+            color: #637187;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        footer span {
+            color: #65aaff;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .logo {
+                font-size: 15px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">SAPPHIRE CONSTRAINT</div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#updates">Updates</a>
+            <a href="#codes">Codes</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero" id="home">
+            <div class="tag">THE OFFICIAL WEBSITE</div>
+
+            <h1>SAPPHIRE <span>CONSTRAINT</span></h1>
+
+            <p>
+                Experience football differently.
+                Build your playstyle, master your abilities
+                and become the ultimate striker.
+            </p>
+
+            <div class="buttons">
+                <a class="btn primary"
+                   href="https://www.roblox.com/games/82425279312672"
+                   target="_blank">
+                    PLAY NOW ↗
+                </a>
+
+                <a class="btn secondary" href="#about">
+                    EXPLORE
+                </a>
+            </div>
+        </div>
+
+        <section class="about" id="about">
+            <div class="section-label">ABOUT THE GAME</div>
+            <div class="section-title">MORE THAN JUST FOOTBALL.</div>
+
+            <p class="section-description">
+                Sapphire Constraint is a Blue Lock-inspired Roblox
+                football game focused on creativity, unique abilities
+                and competitive gameplay. Find your playstyle and
+                make every match your own.
+            </p>
+
+            <div class="features">
+                <div class="feature">
+                    <h3>UNIQUE STYLES</h3>
+                    <p>
+                        Discover different characters, abilities
+                        and playstyles.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>INTENSE MATCHES</h3>
+                    <p>
+                        Compete against other players in fast-paced
+                        football matches.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>LIMITLESS POSSIBILITIES</h3>
+                    <p>
+                        Experiment with different mechanics and
+                        create your own way of playing.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="updates" id="updates">
+            <div class="section-label">LATEST NEWS</div>
+            <div class="section-title">GAME UPDATES</div>
+
+            <p class="section-description">
+                Keep up with the latest additions, changes
+                and improvements to Sapphire Constraint.
+            </p>
+
+            <div class="update-card">
+                <div class="date">LATEST UPDATE</div>
+                <h3>More updates coming soon.</h3>
+                <p>
+                    Stay tuned for future updates, new content
+                    and improvements.
+                </p>
+            </div>
+        </section>
+
+        <section class="codes" id="codes">
+            <div class="section-label">REWARDS</div>
+            <div class="section-title">REDEEMABLE CODES</div>
+
+            <p class="section-description" style="margin: auto;">
+                Check the game for currently active codes
+                and available rewards.
+            </p>
+
+            <div class="code-list">
+                <div class="code">HAPPYBIRTHDAYLIME</div>
+                <div class="code">RIPEMOTES</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><span>SAPPHIRE CONSTRAINT</span></p>
+        <p>Inspired by the Blue Lock anime.</p>
+        <p>Developed by Sapphire Dudes.</p>
+        <p>© 2026 Sapphire Constraint. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
